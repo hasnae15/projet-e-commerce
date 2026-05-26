@@ -1,11 +1,41 @@
-# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+# config/routes.yaml
+app_home:
+    path: /
+    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+    defaults:
+        template: 'pages/index.html'
 
-# This file is the entry point to configure the routes of your app.
-# Methods with the #[Route] attribute are automatically imported.
-# See also https://symfony.com/doc/current/routing.html
+app_login:
+    path: /login
+    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+    defaults:
+        template: 'pages/login.html'
 
-# To list all registered routes, run the following command:
-#   bin/console debug:router
+app_profile:
+    path: /profile
+    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+    defaults:
+        template: 'pages/profile.html'
 
+# config/routes.yaml
 controllers:
-    resource: routing.controllers
+    resource: ../src/Controller/
+    type: attribute
+
+app_categories:
+    path: /categories
+    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+    defaults:
+        template: 'pages/browse_categories.html'
+
+app_products_by_category:
+    path: /category/{slug}
+    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+    defaults:
+        template: 'pages/products_by_category.html'
+
+app_cart:
+    path: /cart
+    controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController
+    defaults:
+        template: 'pages/cart.html'
